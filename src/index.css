@@ -1,0 +1,94 @@
+:root {
+  /* Base surface — soft lavender-white paper */
+  --paper: #F7F3FA;
+  --paper-raised: #FFFFFF;
+  --card: #F0E9F6;
+  --ink: #3A3247;
+  --ink-soft: #7A7088;
+  --ink-faint: #B0A6C0;
+
+  /* Pastel trio */
+  --pink: #F4A6C1;
+  --pink-deep: #D9789F;
+  --pink-tint: #FBE5EE;
+
+  --blue: #9AC4E8;
+  --blue-deep: #5E96C9;
+  --blue-tint: #E4F0FA;
+
+  --lavender: #B6A6E8;
+  --lavender-deep: #8870C9;
+  --lavender-tint: #EDE7FB;
+
+  --rose: #E07A91;
+  --rose-tint: #FBE3E8;
+
+  --line: rgba(58, 50, 71, 0.10);
+  --line-strong: rgba(58, 50, 71, 0.18);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--lavender);
+  color: var(--paper-raised);
+}
+
+:focus-visible {
+  outline: 2px solid var(--lavender-deep);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

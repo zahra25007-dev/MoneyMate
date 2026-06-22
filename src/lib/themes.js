@@ -1,0 +1,168 @@
+// MoneyMate theme definitions (Premium feature)
+
+export const THEMES = [
+  {
+    id: 'pastel',
+    name: 'Pastel (default)',
+    free: true,
+    vars: {
+      '--paper': '#F7F3FA',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#F0E9F6',
+      '--ink': '#3A3247',
+      '--ink-soft': '#7A7088',
+      '--ink-faint': '#B0A6C0',
+      '--lavender-deep': '#8870C9',
+      '--pink-deep': '#D9789F',
+      '--blue-deep': '#5E96C9',
+      '--sidebar-from': '#8870C9',
+      '--sidebar-to': '#D9789F',
+    },
+    preview: 'linear-gradient(135deg, #B6A6E8, #F4A6C1)',
+  },
+  {
+    id: 'white',
+    name: 'White Clean',
+    free: false,
+    vars: {
+      '--paper': '#F8F8F8',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#F0F0F0',
+      '--ink': '#1A1A2E',
+      '--ink-soft': '#555577',
+      '--ink-faint': '#AAAACC',
+      '--lavender-deep': '#4A4AE8',
+      '--pink-deep': '#E84A7A',
+      '--blue-deep': '#2A7AE8',
+      '--sidebar-from': '#2A2A5E',
+      '--sidebar-to': '#4A4AE8',
+    },
+    preview: 'linear-gradient(135deg, #FFFFFF, #F0F0F0)',
+  },
+  {
+    id: 'dark',
+    name: 'Dark Mode',
+    free: false,
+    vars: {
+      '--paper': '#1A1A2E',
+      '--paper-raised': '#22223B',
+      '--card': '#2D2D4E',
+      '--ink': '#E8E8F5',
+      '--ink-soft': '#A8A8C5',
+      '--ink-faint': '#6868A0',
+      '--lavender-deep': '#9B7FE8',
+      '--pink-deep': '#E87FAB',
+      '--blue-deep': '#7FABE8',
+      '--sidebar-from': '#0D0D1A',
+      '--sidebar-to': '#22223B',
+    },
+    preview: 'linear-gradient(135deg, #1A1A2E, #22223B)',
+  },
+  {
+    id: 'blue',
+    name: 'Ocean Blue',
+    free: false,
+    vars: {
+      '--paper': '#EFF6FF',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#DBEAFE',
+      '--ink': '#1E3A5F',
+      '--ink-soft': '#3B6A9E',
+      '--ink-faint': '#93C5FD',
+      '--lavender-deep': '#2563EB',
+      '--pink-deep': '#0EA5E9',
+      '--blue-deep': '#1D4ED8',
+      '--sidebar-from': '#1E3A5F',
+      '--sidebar-to': '#2563EB',
+    },
+    preview: 'linear-gradient(135deg, #2563EB, #0EA5E9)',
+  },
+  {
+    id: 'pink',
+    name: 'Cherry Blossom',
+    free: false,
+    vars: {
+      '--paper': '#FFF0F5',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#FFE0EC',
+      '--ink': '#5E1A35',
+      '--ink-soft': '#A0506A',
+      '--ink-faint': '#F4A6C1',
+      '--lavender-deep': '#DB2777',
+      '--pink-deep': '#EC4899',
+      '--blue-deep': '#BE185D',
+      '--sidebar-from': '#9D174D',
+      '--sidebar-to': '#EC4899',
+    },
+    preview: 'linear-gradient(135deg, #EC4899, #F9A8D4)',
+  },
+  {
+    id: 'yellow',
+    name: 'Sunny Yellow',
+    free: false,
+    vars: {
+      '--paper': '#FFFBEB',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#FEF3C7',
+      '--ink': '#451A03',
+      '--ink-soft': '#92400E',
+      '--ink-faint': '#FCD34D',
+      '--lavender-deep': '#D97706',
+      '--pink-deep': '#F59E0B',
+      '--blue-deep': '#B45309',
+      '--sidebar-from': '#78350F',
+      '--sidebar-to': '#F59E0B',
+    },
+    preview: 'linear-gradient(135deg, #F59E0B, #FDE68A)',
+  },
+  {
+    id: 'red',
+    name: 'Ruby Red',
+    free: false,
+    vars: {
+      '--paper': '#FFF5F5',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#FFE0E0',
+      '--ink': '#450A0A',
+      '--ink-soft': '#991B1B',
+      '--ink-faint': '#FCA5A5',
+      '--lavender-deep': '#DC2626',
+      '--pink-deep': '#EF4444',
+      '--blue-deep': '#B91C1C',
+      '--sidebar-from': '#7F1D1D',
+      '--sidebar-to': '#EF4444',
+    },
+    preview: 'linear-gradient(135deg, #EF4444, #FCA5A5)',
+  },
+  {
+    id: 'green',
+    name: 'Forest Green',
+    free: false,
+    vars: {
+      '--paper': '#F0FDF4',
+      '--paper-raised': '#FFFFFF',
+      '--card': '#DCFCE7',
+      '--ink': '#052E16',
+      '--ink-soft': '#166534',
+      '--ink-faint': '#86EFAC',
+      '--lavender-deep': '#16A34A',
+      '--pink-deep': '#22C55E',
+      '--blue-deep': '#15803D',
+      '--sidebar-from': '#052E16',
+      '--sidebar-to': '#16A34A',
+    },
+    preview: 'linear-gradient(135deg, #16A34A, #86EFAC)',
+  },
+]
+
+export function applyTheme(themeId) {
+  const theme = THEMES.find((t) => t.id === themeId) || THEMES[0]
+  const root = document.documentElement
+  Object.entries(theme.vars).forEach(([key, val]) => {
+    root.style.setProperty(key, val)
+  })
+}
+
+export function resetTheme() {
+  applyTheme('pastel')
+}
